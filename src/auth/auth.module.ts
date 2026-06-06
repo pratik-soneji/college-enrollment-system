@@ -20,7 +20,7 @@ import { JwtGuard } from './jwt.guard';
     ]),
 
     JwtModule.register({
-      secret: 'secret123',
+      secret: process.env.JWT_SECRET,
       signOptions: {
         expiresIn: '1d',
       },
