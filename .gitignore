@@ -1,0 +1,48 @@
+# dependencies
+/node_modules
+
+# build
+/dist
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# runtime
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# coverage
+/coverage
+
+# env
+.env
+.env.local
+.env.development
+.env.production
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NestJS
+.nestcli.json
+
+# temporary
+tmp/
+temp/
+
+# Mongo
+*.mongodb
+
+# package lock optional
+# package-lock.json
