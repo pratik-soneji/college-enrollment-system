@@ -1,8 +1,12 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 
-import { StudentsService } from './students.service';
+import { ApiBearerAuth } from '@nestjs/swagger';
+import { JwtGuard } from '../auth/jwt.guard';
 import { CreateStudentDto } from './dto/craete-student.dto';
+import { StudentsService } from './students.service';
 
+@ApiBearerAuth()
+@UseGuards(JwtGuard)
 @Controller('students')
 export class StudentsController {
   constructor(private readonly studentsService: StudentsService) {}

@@ -5,7 +5,9 @@ import { CreateCourseDto } from './dto/create-course-dto';
 import { UseGuards } from '@nestjs/common';
 
 import { JwtGuard } from '../auth/jwt.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth()
 @Controller('courses')
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
@@ -18,7 +20,7 @@ export class CoursesController {
   ) {
     return this.coursesService.create(dto);
   }
-
+  @UseGuards(JwtGuard)
   @Get()
   findAll() {
     return this.coursesService.findAll();

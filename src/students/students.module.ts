@@ -5,9 +5,11 @@ import { StudentsController } from './students.controller';
 import { StudentsService } from './students.service';
 
 import { Student, StudentSchema } from './schemas/student.schema';
+import { AuthModule } from '../auth/auth.module';
 
 @Module({
   imports: [
+    AuthModule,
     MongooseModule.forFeature([
       {
         name: Student.name,
