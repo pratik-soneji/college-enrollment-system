@@ -7,8 +7,8 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './auth.controller';
 
 import { AuthService } from './auth.service';
-import { Admin, AdminSchema } from './schemas/admin-schema';
 import { JwtGuard } from './jwt.guard';
+import { Admin, AdminSchema } from './schemas/admin-schema';
 
 @Module({
   imports: [
@@ -20,7 +20,7 @@ import { JwtGuard } from './jwt.guard';
     ]),
 
     JwtModule.register({
-      secret: process.env.JWT_SECRET,
+      secret: 'hellothisissecret',
       signOptions: {
         expiresIn: '1d',
       },

@@ -1,9 +1,4 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 
 import { JwtService } from '@nestjs/jwt';
 
@@ -24,7 +19,7 @@ export class JwtGuard implements CanActivate {
 
     try {
       this.jwtService.verify(token, {
-        secret: 'secret123',
+        secret: 'hellothisissecret',
       });
 
       return true;
